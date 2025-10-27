@@ -30,6 +30,7 @@ export default function Checkout() {
       payMethod:'cash',
       totalPrice : 0
   })
+  
   const [loading , setLoading] = useState(false);
   const [error , setError]     = useState('')
 
@@ -158,8 +159,9 @@ export default function Checkout() {
 
           {/* payment sidebar */}
           <div className="payment-methods pl-5 max-md:pl-0 w-1/3 max-md:w-full">
-              <PaymentSidebar userData={userData} setUserData={setUserData} handelChange={handelChange} error={error}/>
+            <PaymentSidebar userData={userData} setUserData={setUserData} handelChange={handelChange} error={error}/>
           </div>
+          
         </form>
 
       </div>

@@ -16,11 +16,17 @@ useEffect(() => {
   dispatch(setItems());
 },[dispatch])
 
+useEffect(() => {
+  console.log(items);
+  
+},[])
 
   return (
     <div className="container mx-auto mt-[100px] py-10 flex max-md:flex-col max-md:items-center gap-5">
 
-      <div className="products bg-lightGray rounded-sm w-[65%] max-md:w-full py-10">
+      <div className="products bg-lightGray rounded-sm max-md:w-full py-10"
+           style={{width : items.length > 0 ? '65%' : '100%'}}
+      >
         
           <div className="header px-3 flex gap-3">
             {/* title */}
@@ -41,15 +47,18 @@ useEffect(() => {
           {
             items.length !== 0 ? (
                 items.map((item , index) => <CartItemCard key={index} item={item}/> )
-            ): <p className="text-center text-sm capitalize">there are no items in your cart</p>
+            ): <p className="text-center text-[16px] capitalize font-semibold">there are no items in your cart</p>
           }
 
       </div>
 
       {/* sidebar */}
-      <div className="totalprice-sidebar flex-1 max-md:w-full">
-        <TotalSidebar items={items} />
-      </div>
+      {
+        items.length > 0 &&
+        <div className="totalprice-sidebar flex-1 max-md:w-full">
+          <TotalSidebar items={items} />
+        </div>
+      }
 
     </div>
   )
