@@ -1,15 +1,18 @@
+// *******supabase*******
 import { supabase } from '../Supabase/SubapaseClient';
 // *******icons*******
 import { MdOutlineShoppingBasket } from 'react-icons/md';
 // *******components*******
 import ItemsSideBar from './Sides/ItemsSideBar';
+import { useSelector } from 'react-redux';
+
+
 
 
 
 export default  function HeaderRightSide({handleOpenlSign , token , setToken}) {
-    
-    const totalItems = JSON.parse(localStorage.getItem('selectedItems'))?.length;
-
+    const items = useSelector(state => state.SelectedItems.items);
+     
     const handelOpenSidebar = () => {
         document.querySelector('.sideBar.right').classList.add('active');
     };
@@ -23,7 +26,6 @@ export default  function HeaderRightSide({handleOpenlSign , token , setToken}) {
         localStorage.removeItem('sb-token');
         setToken(null)
     }
-    
 
   return (
     <div className="right flex-1 font-semibold flex justify-end gap-3">
@@ -53,7 +55,7 @@ export default  function HeaderRightSide({handleOpenlSign , token , setToken}) {
                 onClick={handelOpenSidebar}
         >
             <MdOutlineShoppingBasket className='mx-auto' />
-            <span className='absolute w-[25px] h-[25px] rounded-full top-0 right-[-18px] bg-Whitee text-black text-sm text-center leading-[25px]'>{totalItems}</span>
+            <span className='absolute w-[25px] h-[25px] rounded-full top-0 right-[-18px] bg-Whitee text-black text-sm text-center leading-[25px]'>{items.length}</span>
         </button>
 
         {/* sidebar */}

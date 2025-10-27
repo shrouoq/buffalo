@@ -22,9 +22,9 @@ export default function CartItemCard({item}) {
 
   return (
     <div className="px-3 mt-5 flex gap-3">
-        <div className="titl p-3 font-bold flex gap-3 w-[60%] bg-Whitee rounded-sm">
+        <div className="titl p-3 font-bold flex items-center gap-3 w-[60%] bg-Whitee rounded-sm">
             <img src={item.sandwich?.pic} alt="product picture" loading='lazy' className='w-[70px] h-[70px]'/>
-            <h2 className='text-lg capitalize'>{item.sandwich?.name}</h2>
+            <h2 className='text-lg max-sm:text-sm capitalize'>{item.sandwich?.name}</h2>
         </div>
 
         <div className="qty flex-1 flex justify-center items-center gap-2">

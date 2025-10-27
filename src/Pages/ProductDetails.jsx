@@ -58,9 +58,16 @@ export default function ProductDetails() {
   }
 
   const handleAddToCart = () => {
-    const itemToAdd = {...orderItem , total : totalPrice}
-    dispatch(addItem(itemToAdd));
-    navigate('/CardItems')
+    const itemToAdd     = {...orderItem , total : totalPrice}
+    const selectedItems = JSON.parse(localStorage.getItem('selectedItems'));
+    const itemRepeted   = selectedItems.find(item => item.sandwich.id === itemToAdd.sandwich.id)
+
+    if(itemRepeted){
+      navigate('/CardItems')
+    }else{
+      dispatch(addItem(itemToAdd));
+      navigate('/CardItems')
+    }
   }
 
   useEffect(() => {

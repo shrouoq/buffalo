@@ -39,7 +39,7 @@ export default function TotalSidebar({items}) {
             {/* calculating total price */}
             <div className="total flex justify-between capitalize pt-5 sidebar-border">
                 <h2 className='font-bold text-orangee text-[20px]'>Total<span className='block text-xs font-medium text-gray-400'>Including VAT</span></h2>
-                <p className='font-bold text-orangee text-[20px]'><span className='uppercase'>egb </span><span>{Number(totalPrice) + Number((totalPrice * 0.14).toFixed(2))}</span></p>
+                <p className='font-bold text-orangee text-[20px]'><span className='uppercase'>egb </span><span>{(Number(totalPrice) + ((Number(totalPrice ))* 0.14)).toFixed(1)}</span></p>
             </div>
 
         </div>

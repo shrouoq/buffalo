@@ -16,16 +16,12 @@ useEffect(() => {
   dispatch(setItems());
 },[dispatch])
 
-useEffect(() => {
-  console.log(items);
-  
-},[])
 
   return (
     <div className="container mx-auto mt-[100px] py-10 flex max-md:flex-col max-md:items-center gap-5">
 
-      <div className="products bg-lightGray rounded-sm max-md:w-full py-10"
-           style={{width : items.length > 0 ? '65%' : '100%'}}
+      <div className={`products bg-lightGray rounded-sm ${items.length > 0 ? 'w-[65%]' : 'w-full'} max-md:w-full py-10`}
+           
       >
         
           <div className="header px-3 flex gap-3">
