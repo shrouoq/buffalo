@@ -26,7 +26,7 @@ useEffect(() => {
         
           <div className="header px-3 flex gap-3">
             {/* title */}
-            <div className="titl font-bold uppercase text-3xl flex items-center w-[60%]">
+            <div className="titl font-bold uppercase text-3xl max-xs:text-lg flex items-center w-[60%]">
               <span>
                 cart
               </span> 
@@ -43,7 +43,7 @@ useEffect(() => {
           {
             items.length !== 0 ? (
                 items.map((item , index) => <CartItemCard key={index} item={item}/> )
-            ): <p className="text-center text-[16px] capitalize font-semibold">there are no items in your cart</p>
+            ): <p className="text-center text-[16px] capitalize font-semibold mt-5">there are no items in your cart</p>
           }
 
       </div>
