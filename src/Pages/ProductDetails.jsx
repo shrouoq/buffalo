@@ -59,8 +59,8 @@ export default function ProductDetails() {
 
   const handleAddToCart = () => {
     const itemToAdd     = {...orderItem , total : totalPrice}
-    const selectedItems = JSON.parse(localStorage.getItem('selectedItems'));
-    const itemRepeted   = selectedItems.find(item => item.sandwich.id === itemToAdd.sandwich.id)
+    const selectedItems = JSON.parse(localStorage.getItem('selectedItems')) || [];
+    const itemRepeted   = selectedItems.length > 0 && selectedItems.find(item => item.sandwich.id === itemToAdd.sandwich.id)
 
     if(itemRepeted){
       navigate('/CardItems')
